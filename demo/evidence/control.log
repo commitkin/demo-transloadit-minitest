@@ -1,0 +1,141 @@
+Separate local control on Linux x86-64 with Ruby 3.4.8, Bundler 2.6.9, seed 95, network disabled.
+Consumer 965611fadaec10564e6741c466e34e51582277b9, command bundle exec rake test.
+The same packaged Minitest candidate runs before and after applying demo/braces.patch.
+The patch is the complete diff from Transloadit e56eba2a0ee76398835a8b673856ebe112324b4e
+to 5f6ac943d18ad96732854053f071babbcd884a13. No warning or CI changes.
+Candidate built from demo-minitest merge 394a422581b75db4891f2f73f419571052a99051.
+Compare artifact and installed SHA-256 with the hosted candidate in comparison.log.
+Dependencies are fingerprinted within each prepared image. Local and hosted installations
+are separate builds with the same checksummed lock and pinned Ruby image.
+
+== Unchanged SDK tests on candidate ==
+Successfully installed minitest-6.0.6
+1 gem installed
+Resolving dependencies...
+Using minitest 6.0.6 (was 6.1.0) from source at `/tmp/commitkin-gem-20261213-1-kb62iy/gems/minitest-6.0.6`
+Bundle complete! 9 Gemfile dependencies, 27 gems now installed.
+Use `bundle info [gemname]` to see where a bundled gem is installed.
+1 installed gem you directly depend on is looking for funding.
+  Run `bundle fund` for details
+COMMITKIN_BUNDLE {"installed":"8861c2d73e6a371c529a187e7b489fb370b98f01eed95ef8e613e3b2018b56c0","dependencies":"a1986a5f29fd55cb09b12bcfe7aeb463aa8acce764114ae957c25def8756bbd2","artifact":"8861c2d73e6a371c529a187e7b489fb370b98f01eed95ef8e613e3b2018b56c0"}
+COMMITKIN_TEST_START
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [x86_64-linux]
+minitest-6.0.6 loaded from /tmp/commitkin-gem-20261213-1-kb62iy/gems/minitest-6.0.6/lib/minitest/spec.rb
+spec.rb sha256=c773025e7e932f8e760aa75eede7a68ec44d8519087af84b52d67786b3f4aa77
+lock sha256=38b21d16ba6d506ef7b080ef1373d274cda198f6cce07f8d47e36469086d4d6b
+Run options: --seed 95 --verbose --include "/must create steps|must remember the options passed|Transloadit::(ApiModel|Assembly|Step).*must produce Transloadit-compatible hash output|must not wrap a hash step|must replace body, headers, and status together|must remember the parameters|sends signed GET parameters|form-encodes signed (POST|PUT|DELETE) payloads|returns non-success responses/"
+
+# Running:
+
+Transloadit::ApiModel::when initialized#test_0004_must produce Transloadit-compatible hash output = 0.00 s = F
+Transloadit::ApiModel::when initialized#test_0002_must remember the options passed = 0.00 s = F
+Transloadit::Step::when initialized#test_0005_must produce Transloadit-compatible hash output = 0.00 s = F
+Transloadit::Step::when initialized#test_0003_must remember the parameters = 0.00 s = F
+Transloadit::when initialized#test_0005_must create steps = 0.00 s = F
+Transloadit::Assembly::when initialized#test_0003_must not wrap a hash step = 0.00 s = F
+Transloadit::Assembly::when initialized#test_0004_must produce Transloadit-compatible hash output = 0.00 s = F
+Transloadit::Response#test_0002_must replace body, headers, and status together = The MultiJson constant is deprecated and will be removed in v2.0. Use MultiJSON instead.
+MultiJSON.load is deprecated and will be removed in v2.0. Use MultiJSON.parse instead.
+0.00 s = F
+Faraday transport compatibility#test_0002_form-encodes signed POST payloads = MultiJSON.dump is deprecated and will be removed in v2.0. Use MultiJSON.generate instead.
+0.13 s = F
+Faraday transport compatibility#test_0005_returns non-success responses with SDK-owned status, headers, and body access = 0.03 s = F
+Faraday transport compatibility#test_0001_sends signed GET parameters and the client header to a selected host = 0.03 s = F
+Faraday transport compatibility#test_0003_form-encodes signed PUT payloads = 0.02 s = F
+Faraday transport compatibility#test_0004_form-encodes signed DELETE payloads = 0.02 s = F
+
+Finished in 0.234249s, 55.4966 runs/s, 98.1863 assertions/s.
+
+  1) Failure:
+Transloadit::ApiModel::when initialized#test_0004_must produce Transloadit-compatible hash output [test/unit/transloadit/test_api.rb:41]:
+Use assert_nil if expecting nil.
+
+  2) Failure:
+Transloadit::ApiModel::when initialized#test_0002_must remember the options passed [test/unit/transloadit/test_api.rb:30]:
+Use assert_nil if expecting nil.
+
+  3) Failure:
+Transloadit::Step::when initialized#test_0005_must produce Transloadit-compatible hash output [test/unit/transloadit/test_step.rb:44]:
+Use assert_nil if expecting nil.
+
+  4) Failure:
+Transloadit::Step::when initialized#test_0003_must remember the parameters [test/unit/transloadit/test_step.rb:32]:
+Use assert_nil if expecting nil.
+
+  5) Failure:
+Transloadit::when initialized#test_0005_must create steps [test/unit/test_transloadit.rb:65]:
+Use assert_nil if expecting nil.
+
+  6) Failure:
+Transloadit::Assembly::when initialized#test_0003_must not wrap a hash step [test/unit/transloadit/test_assembly.rb:33]:
+Use assert_nil if expecting nil.
+
+  7) Failure:
+Transloadit::Assembly::when initialized#test_0004_must produce Transloadit-compatible hash output [test/unit/transloadit/test_assembly.rb:37]:
+Use assert_nil if expecting nil.
+
+  8) Failure:
+Transloadit::Response#test_0002_must replace body, headers, and status together [test/unit/transloadit/test_response.rb:27]:
+Use assert_nil if expecting nil.
+
+  9) Failure:
+Faraday transport compatibility#test_0002_form-encodes signed POST payloads [test/unit/transloadit/test_transport_compatibility.rb:39]:
+Use assert_nil if expecting nil.
+
+ 10) Failure:
+Faraday transport compatibility#test_0005_returns non-success responses with SDK-owned status, headers, and body access [test/unit/transloadit/test_transport_compatibility.rb:89]:
+Use assert_nil if expecting nil.
+
+ 11) Failure:
+Faraday transport compatibility#test_0001_sends signed GET parameters and the client header to a selected host [test/unit/transloadit/test_transport_compatibility.rb:24]:
+Use assert_nil if expecting nil.
+
+ 12) Failure:
+Faraday transport compatibility#test_0003_form-encodes signed PUT payloads [test/unit/transloadit/test_transport_compatibility.rb:54]:
+Use assert_nil if expecting nil.
+
+ 13) Failure:
+Faraday transport compatibility#test_0004_form-encodes signed DELETE payloads [test/unit/transloadit/test_transport_compatibility.rb:68]:
+Use assert_nil if expecting nil.
+
+13 runs, 23 assertions, 13 failures, 0 errors, 0 skips
+
+== Braces-only fix on the same candidate ==
+Successfully installed minitest-6.0.6
+1 gem installed
+Resolving dependencies...
+Using minitest 6.0.6 (was 6.1.0) from source at `/tmp/commitkin-gem-20261213-1-hpx314/gems/minitest-6.0.6`
+Bundle complete! 9 Gemfile dependencies, 27 gems now installed.
+Use `bundle info [gemname]` to see where a bundled gem is installed.
+1 installed gem you directly depend on is looking for funding.
+  Run `bundle fund` for details
+COMMITKIN_BUNDLE {"installed":"8861c2d73e6a371c529a187e7b489fb370b98f01eed95ef8e613e3b2018b56c0","dependencies":"a1986a5f29fd55cb09b12bcfe7aeb463aa8acce764114ae957c25def8756bbd2","artifact":"8861c2d73e6a371c529a187e7b489fb370b98f01eed95ef8e613e3b2018b56c0"}
+COMMITKIN_TEST_START
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [x86_64-linux]
+minitest-6.0.6 loaded from /tmp/commitkin-gem-20261213-1-hpx314/gems/minitest-6.0.6/lib/minitest/spec.rb
+spec.rb sha256=c773025e7e932f8e760aa75eede7a68ec44d8519087af84b52d67786b3f4aa77
+lock sha256=38b21d16ba6d506ef7b080ef1373d274cda198f6cce07f8d47e36469086d4d6b
+Run options: --seed 95 --verbose --include "/must create steps|must remember the options passed|Transloadit::(ApiModel|Assembly|Step).*must produce Transloadit-compatible hash output|must not wrap a hash step|must replace body, headers, and status together|must remember the parameters|sends signed GET parameters|form-encodes signed (POST|PUT|DELETE) payloads|returns non-success responses/"
+
+# Running:
+
+Transloadit::ApiModel::when initialized#test_0004_must produce Transloadit-compatible hash output = 0.00 s = .
+Transloadit::ApiModel::when initialized#test_0002_must remember the options passed = 0.00 s = .
+Transloadit::Step::when initialized#test_0005_must produce Transloadit-compatible hash output = 0.00 s = .
+Transloadit::Step::when initialized#test_0003_must remember the parameters = 0.00 s = .
+Transloadit::when initialized#test_0005_must create steps = 0.00 s = .
+Transloadit::Assembly::when initialized#test_0003_must not wrap a hash step = 0.00 s = .
+Transloadit::Assembly::when initialized#test_0004_must produce Transloadit-compatible hash output = 0.00 s = .
+Transloadit::Response#test_0002_must replace body, headers, and status together = The MultiJson constant is deprecated and will be removed in v2.0. Use MultiJSON instead.
+MultiJSON.load is deprecated and will be removed in v2.0. Use MultiJSON.parse instead.
+0.00 s = .
+Faraday transport compatibility#test_0002_form-encodes signed POST payloads = MultiJSON.dump is deprecated and will be removed in v2.0. Use MultiJSON.generate instead.
+0.12 s = .
+Faraday transport compatibility#test_0005_returns non-success responses with SDK-owned status, headers, and body access = 0.02 s = .
+Faraday transport compatibility#test_0001_sends signed GET parameters and the client header to a selected host = 0.03 s = .
+Faraday transport compatibility#test_0003_form-encodes signed PUT payloads = 0.02 s = .
+Faraday transport compatibility#test_0004_form-encodes signed DELETE payloads = 0.02 s = .
+
+Finished in 0.225940s, 57.5373 runs/s, 163.7600 assertions/s.
+
+13 runs, 37 assertions, 0 failures, 0 errors, 0 skips
