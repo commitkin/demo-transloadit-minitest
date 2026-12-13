@@ -1,0 +1,11 @@
+source "https://rubygems.org"
+
+gem "faraday", ">= 2.0", "< 3.0"
+gem "faraday-multipart", "~> 1.0"
+gem "mime-types"
+gem "minitest", ">= 6.0.6", "<= 6.1.0"
+gem "multi_json"
+gem "prism", "~> 1.5"
+gem "rake"
+gem "vcr", ">= 6.4"
+gem "webmock"
